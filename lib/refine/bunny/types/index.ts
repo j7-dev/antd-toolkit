@@ -71,4 +71,6 @@ export type TFileInQueue = {
 	encodeProgress: number // 編碼進度
 	uploadProgress: number // 上傳進度
 	preview?: string // 預覽圖片
+	errorMessage?: string // 失敗原因（HTTP 狀態碼、Bunny 回應訊息或網路錯誤），只在 status = exception 時有值
+	retry?: () => void // 上傳失敗時重試（TUS 會從 Bunny 已收到的位置續傳），只在上傳失敗時有值
 }

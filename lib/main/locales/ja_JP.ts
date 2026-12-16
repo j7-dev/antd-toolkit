@@ -296,6 +296,9 @@ export const ja_JP: TLocale = {
 		confirmSelect: (count) => `選択を確定（${count}）`,
 		encoding: 'Bunny エンコード中',
 		uploading: 'ファイルアップロード中',
+		uploadFailed: 'アップロードに失敗しました。接続を確認して「再試行」を押してください',
+		encodeFailed: 'Bunny のエンコードに失敗しました。Bunny の管理画面でこの動画を確認してください',
+		retry: '再試行',
 		saveSuccess:
 			'\n保存しました。変更を反映するにはページを更新してください。\n\n【OK】をクリックしてページを更新します。',
 	},

@@ -300,6 +300,9 @@ export const en_US: TLocale = {
 		confirmSelect: (count) => `Confirm selection (${count})`,
 		encoding: 'Bunny encoding',
 		uploading: 'Uploading files',
+		uploadFailed: 'Upload failed. Check your connection and click Retry',
+		encodeFailed: 'Bunny encoding failed. Check this video in the Bunny dashboard',
+		retry: 'Retry',
 		saveSuccess:
 			'\nSaved successfully. Please refresh the page to apply changes.\n\nClick OK to refresh.',
 	},

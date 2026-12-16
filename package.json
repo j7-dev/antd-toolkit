@@ -54,6 +54,7 @@
 		"react-highlight-words": "^0.21.0",
 		"storybook": "^8.1.11",
 		"tailwind-merge": "^2.5.4",
+		"tus-js-client": "4.3.1",
 		"zod": "^3.25.67"
 	},
 	"devDependencies": {
