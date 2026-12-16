@@ -3,10 +3,15 @@ import { CloudUploadOutlined } from '@ant-design/icons'
 import { notification } from 'antd'
 import FileUploadProgress from '@/refine/bunny/MediaLibraryNotification/FileUploadProgress'
 import { atom, useAtom } from 'jotai'
-import { TFileInQueue, useBunny, useListVideo } from '@/refine/bunny'
+import {
+	TBunnyVideo,
+	TFileInQueue,
+	useBunny,
+	useListVideo,
+} from '@/refine/bunny'
 import { useInvalidate } from '@refinedev/core'
 import { useColor } from '@/main'
-import { getEstimateUploadTimeInSeconds } from '@/main/utils'
+import { syncEncodeStatus } from './utils'
 
 /**
  * 上傳佇列的全域狀態
@@ -23,10 +28,11 @@ export const MediaLibraryNotification = () => {
 	const invalidate = useInvalidate()
 	const [filesInQueue, setFilesInQueue] = useAtom(filesInQueueAtom)
 
-	const enabled =
-		filesInQueue.some((fileInQueue) => fileInQueue.isEncoding) &&
-		filesInQueue.every((fileInQueue) => fileInQueue.encodeProgress !== 100) &&
-		!!filesInQueue.length
+	// 只要還有檔案在 Bunny 編碼中（且沒有失敗）就輪詢
+	const enabled = filesInQueue.some(
+		(fileInQueue) =>
+			fileInQueue.isEncoding && fileInQueue.status !== 'exception',
+	)
 
 	const { data, isFetching } = useListVideo({
 		queryOptions: {
@@ -35,56 +41,7 @@ export const MediaLibraryNotification = () => {
 		} as any,
 	})
 
-	const items = (data as any)?.data || []
-
-	useEffect(() => {
-		// 把 100% 從佇列中移除
-
-		const allUploaded = filesInQueue.every(
-			(fileInQueue) => fileInQueue.isEncoding,
-		)
-		let timer: any = null
-		if (allUploaded) {
-			return () => {
-				clearInterval(timer)
-			}
-		}
-
-		// 用來模擬上傳進度
-		// 設定定時器新的百分比
-		timer = setInterval(() => {
-			setFilesInQueue((prev) => {
-				return prev.map((fileInQueue) => {
-					const { file } = fileInQueue
-
-					// 估計上傳時間
-					const estimatedTimeInSeconds = getEstimateUploadTimeInSeconds(
-						file?.size || 11907162,
-					)
-
-					// 每 3 秒增加 XX %
-					const step = (100 / estimatedTimeInSeconds) * 3
-
-					// 新的百分比
-					const newPercent = fileInQueue.uploadProgress + step
-
-					// 如果新的百分比 >= 100 則返回
-					if (newPercent < 100) {
-						return {
-							...fileInQueue,
-							uploadProgress: Number(newPercent.toFixed(1)),
-						}
-					}
-					return fileInQueue
-				})
-			})
-		}, 3000)
-
-		// 清除定時器
-		return () => {
-			clearInterval(timer)
-		}
-	}, [filesInQueue])
+	const items: TBunnyVideo[] = (data as any)?.data || []
 
 	// upload indicator
 	useEffect(() => {
@@ -118,24 +75,13 @@ export const MediaLibraryNotification = () => {
 	useEffect(() => {
 		if (!isFetching) {
 			setFilesInQueue((prev) => {
-				const newFilesInQueue = prev
-					.map((fileInQueue) => {
-						const item = items.find(
-							(video: TFileInQueue & { guid?: string; encodeProgress?: number }) =>
-								video.guid === fileInQueue.videoId,
-						)
-						if (!item) {
-							return fileInQueue
-						}
-						return {
-							...fileInQueue,
-							encodeProgress: item.encodeProgress,
-						}
-					})
-					.filter((fileInQueue) => fileInQueue.encodeProgress !== 100)
+				const { next: newFilesInQueue, hasCompleted } = syncEncodeStatus(
+					prev,
+					items,
+				)
 
-				// 如果已經有編碼 100% 的 invalidate
-				if (newFilesInQueue.length < prev.length) {
+				// 如果已經有編碼完成的 invalidate
+				if (hasCompleted) {
 					invalidate({
 						dataProviderName: 'bunny-stream',
 						resource: `${bunny_library_id}/videos`,

@@ -289,6 +289,9 @@ export const zh_TW: TLocale = {
 		confirmSelect: (count) => `確定選取 (${count})`,
 		encoding: 'Bunny 編碼中',
 		uploading: '檔案上傳中',
+		uploadFailed: '上傳失敗，請確認網路後按「重試」',
+		encodeFailed: 'Bunny 編碼失敗，請到 Bunny 後台查看這支影片',
+		retry: '重試',
 		saveSuccess:
 			'\n儲存成功，需要重新整理頁面後才能使用\n\n按【確認】重新整理頁面',
 	},

@@ -39,15 +39,18 @@ jobs:
           persist-credentials: true
 
       - name: Setup pnpm
+        # 不指定 version：直接讀 package.json 的 packageManager（目前 pnpm 11.9.0），
+        # 避免 CI 與本機 pnpm 主版本不同導致 lockfile（patchedDependencies hash 格式）不相容，
+        # --frozen-lockfile 失敗（ERR_PNPM_LOCKFILE_CONFIG_MISMATCH）
         uses: pnpm/action-setup@v4
         with:
-          version: 10.32.1
           run_install: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # pnpm 11 需要 Node >= 22.13
+          node-version: 22
           # setup-node 內建 pnpm cache，會自動讀 pnpm-lock.yaml
           cache: pnpm
           # 設定 npm registry 並寫入 .npmrc 的 _authToken 設定

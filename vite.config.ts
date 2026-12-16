@@ -67,6 +67,7 @@ const config: UserConfig = {
 				'@blocknote/react',
 				'@blocknote/mantine',
 				'zod',
+				'tus-js-client',
 
 
 

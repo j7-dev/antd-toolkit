@@ -277,6 +277,9 @@ export type TLocale = {
 		confirmSelect: (count: number) => string
 		encoding: string
 		uploading: string
+		uploadFailed: string
+		encodeFailed: string
+		retry: string
 		saveSuccess: string
 	}
 	ProductFilter: {
