@@ -14,7 +14,7 @@ const PAGE_SIZE = 50
 
 const VideoList: FC = () => {
 	const t = useLocale('BunnyModule')
-	const { selectedItems } = useProps()
+	const { selectedItems, limit } = useProps()
 	const { bunny_library_id, bunny_stream_api_key, bunny_cdn_hostname } =
 		useBunny()
 	const [search, setSearch] = useState('')
@@ -76,7 +76,11 @@ const VideoList: FC = () => {
 			/>
 			<div className="at-flex">
 				<div className="at-flex-1">
-					<div className="at-flex at-px-2 at-flex-wrap at-gap-4">
+					<div
+						role="listbox"
+						aria-multiselectable={limit !== 1}
+						className="at-flex at-px-2 at-flex-wrap at-gap-4"
+					>
 						{!isSearchFetching &&
 							allItems.map((item, index) => (
 								<VideoItem
@@ -89,7 +93,7 @@ const VideoList: FC = () => {
 
 						{(isFetching || isFetchingNextPage) &&
 							new Array(PAGE_SIZE).fill(0).map((_, index) => (
-								<div key={index} className="at-w-36">
+								<div key={index} className="at-w-36" aria-hidden>
 									<LoadingCard />
 									<LoadingCard className="at-h-3 !at-p-0 at-rounded-sm">
 										&nbsp;

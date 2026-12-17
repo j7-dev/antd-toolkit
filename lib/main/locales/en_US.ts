@@ -293,6 +293,7 @@ export const en_US: TLocale = {
 		noVideos: 'No videos found',
 		showMore: 'Show more',
 		copyIframe: 'Copy iframe embed code',
+		maxVideosExceeded: (limit) => `You can select up to ${limit} video(s)`,
 		goToBunny: 'Go to Bunny page',
 		deleteBunnyVideo: 'Delete Bunny video',
 		confirmDeleteBunny: 'Confirm delete Bunny video?',

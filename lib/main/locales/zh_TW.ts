@@ -282,6 +282,7 @@ export const zh_TW: TLocale = {
 		noVideos: '找不到影片資料',
 		showMore: '顯示更多',
 		copyIframe: '複製 iframe 影片嵌入代碼',
+		maxVideosExceeded: (limit) => `最多只能選取${limit}個影片`,
 		goToBunny: '前往 Bunny 頁面',
 		deleteBunnyVideo: '刪除 Bunny 影片',
 		confirmDeleteBunny: '確認刪除 Bunny 影片嗎?',

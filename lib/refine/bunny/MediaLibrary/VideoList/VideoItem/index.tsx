@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { TBunnyVideo, useBunny } from '@/refine'
 import { SimpleImage, CheckIcon } from '@/main/components'
+import { useLocale } from '@/main/components/LocaleProvider'
 import { Typography, message } from 'antd'
 import { uniqBy } from 'lodash-es'
 import { useProps } from '@/refine/bunny/MediaLibrary/hooks'
@@ -8,6 +9,13 @@ import { useProps } from '@/refine/bunny/MediaLibrary/hooks'
 const PREVIEW_FILENAME = 'preview.webp'
 const { Text } = Typography
 
+/**
+ * 單一影片卡片
+ *
+ * 整張卡片（縮圖 + 標題）都是選取範圍（issue wp-power-course#275）：
+ * 以前只有縮圖掛 onClick，點標題沒有反應。
+ * 卡片本身是 role="option"，可用 Tab 聚焦、Enter / Space 選取，Shift 連選行為與滑鼠相同。
+ */
 const VideoItem = ({
 	item,
 	allItems,
@@ -17,6 +25,7 @@ const VideoItem = ({
 	allItems: TBunnyVideo[]
 	index: number
 }) => {
+	const t = useLocale('BunnyModule')
 	const { selectedItems, setSelectedItems, limit } = useProps()
 	const { bunny_cdn_hostname } = useBunny()
 	const [filename, setFilename] = useState(item?.thumbnailFileName)
@@ -24,7 +33,12 @@ const VideoItem = ({
 		(selectedVideo) => selectedVideo.guid === item.guid,
 	)
 
-	const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+	/**
+	 * 切換選取狀態
+	 *
+	 * @param shiftKey 是否按住 Shift（連續選取）
+	 */
+	const toggleSelect = (shiftKey: boolean) => {
 		// 上一個選中的
 		const prevSelected = selectedItems?.length
 			? selectedItems?.slice(-1)?.[0]
@@ -37,10 +51,10 @@ const VideoItem = ({
 		const formattedPrevSelectedIndex =
 			prevSelectedIndex === -1 ? 0 : prevSelectedIndex
 
-		if (e.shiftKey && formattedPrevSelectedIndex !== index) {
+		if (shiftKey && formattedPrevSelectedIndex !== index) {
 			// 從上一個選中的 item 開始選擇到 這個 item
 			setSelectedItems((prev) => {
-				// 确定开始和结束的索引
+				// 確定開始和結束的索引
 				const start = Math.min(formattedPrevSelectedIndex, index)
 				const end = Math.max(formattedPrevSelectedIndex, index)
 				const newSelected = allItems.slice(start, end + 1)
@@ -55,7 +69,7 @@ const VideoItem = ({
 			if (limit && selectedItems.length >= limit) {
 				message.warning({
 					key: 'limit',
-					content: `最多只能選取${limit}個影片`,
+					content: t.maxVideosExceeded(limit),
 				})
 				setSelectedItems((prev) => [...prev.slice(1), item])
 				return
@@ -64,10 +78,28 @@ const VideoItem = ({
 		}
 	}
 
+	const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+		toggleSelect(e.shiftKey)
+	}
+
+	const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+		if (e.key !== 'Enter' && e.key !== ' ') return
+		// 避免 Space 捲動頁面、Enter 觸發外層表單送出
+		e.preventDefault()
+		toggleSelect(e.shiftKey)
+	}
+
 	return (
-		<div className="at-w-36 at-relative">
+		<div
+			role="option"
+			aria-selected={isSelected}
+			aria-label={item.title}
+			tabIndex={0}
+			onClick={handleClick}
+			onKeyDown={handleKeyDown}
+			className="at-w-36 at-relative at-cursor-pointer at-rounded-md focus-visible:at-outline focus-visible:at-outline-2 focus-visible:at-outline-offset-4 focus-visible:at-outline-blue-500"
+		>
 			<SimpleImage
-				onClick={handleClick}
 				onMouseEnter={() => {
 					setFilename(PREVIEW_FILENAME)
 				}}
@@ -82,7 +114,12 @@ const VideoItem = ({
 				loadingClassName="at-text-sm at-text-gray-500 at-font-bold"
 				src={`https://${bunny_cdn_hostname}/${item.guid}/${filename}`}
 			/>
-			<Text className="at-text-xs at-text-gray-800" ellipsis>
+			<Text
+				className={`at-text-xs at-select-none ${
+					isSelected ? 'at-font-bold at-text-gray-900' : 'at-text-gray-800'
+				}`}
+				ellipsis
+			>
 				{item.title}
 			</Text>
 			{isSelected && (

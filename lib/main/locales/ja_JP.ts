@@ -289,6 +289,7 @@ export const ja_JP: TLocale = {
 		noVideos: '動画が見つかりません',
 		showMore: 'もっと見る',
 		copyIframe: 'iframe 埋め込みコードをコピー',
+		maxVideosExceeded: (limit) => `動画は最大${limit}本まで選択できます`,
 		goToBunny: 'Bunny ページへ移動',
 		deleteBunnyVideo: 'Bunny 動画を削除',
 		confirmDeleteBunny: 'Bunny 動画を削除してもよろしいですか？',

@@ -270,6 +270,7 @@ export type TLocale = {
 		noVideos: string
 		showMore: string
 		copyIframe: string
+		maxVideosExceeded: (limit: number) => string
 		goToBunny: string
 		deleteBunnyVideo: string
 		confirmDeleteBunny: string
