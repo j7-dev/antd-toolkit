@@ -59,10 +59,10 @@ const Filter = ({
 	}
 
 	return (
-		<div className="pc-media-library__tabs__filter at-flex at-items-center at-justify-between at-sticky at-backdrop-blur-sm at-z-50 at-top-0 at-py-2 at-mb-4">
+		<div className="pc-media-library__tabs__filter at-flex at-flex-wrap at-items-center at-justify-between at-gap-2 at-sticky at-backdrop-blur-sm at-z-50 at-top-0 at-py-2 at-mb-4">
 			<Search
 				placeholder={t.searchPlaceholder}
-				className="at-w-[20rem]"
+				className="at-w-full md:at-w-[20rem]"
 				value={value}
 				onChange={(e) => setValue(e.target.value)}
 				allowClear
@@ -72,26 +72,28 @@ const Filter = ({
 				{...inputProps}
 			/>
 
-			<div className="at-flex at-items-center at-gap-2">
-				<p className="at-text-sm at-m-0 at-text-gray-500">
+			{/* min-h 與按鈕同高：選取後按鈕出現時，下方清單不會位移 */}
+			<div className="at-flex at-flex-wrap at-items-center at-gap-2 at-min-h-8">
+				<p className="at-text-sm at-m-0 at-text-gray-500 at-whitespace-nowrap">
 					{t.selectedVideos(selectedItems?.length ?? 0)}
 				</p>
-				<Button onClick={() => setSelectedItems([])}>{t.clearSelection}</Button>
-				<Popconfirm
-					title={t.deleteConfirm}
-					onConfirm={handleBulkDelete}
-					okText={t.deleteOk}
-					cancelText={t.deleteCancel}
-				>
-					<Button
-						disabled={!selectedItems?.length}
-						loading={isLoading}
-						type="primary"
-						danger
-					>
-						{t.batchDelete(selectedItems?.length ?? 0)}
-					</Button>
-				</Popconfirm>
+				{selectedItems?.length > 0 && (
+					<>
+						<Button onClick={() => setSelectedItems([])}>
+							{t.clearSelection}
+						</Button>
+						<Popconfirm
+							title={t.deleteConfirm}
+							onConfirm={handleBulkDelete}
+							okText={t.deleteOk}
+							cancelText={t.deleteCancel}
+						>
+							<Button loading={isLoading} type="primary" danger>
+								{t.batchDelete(selectedItems?.length ?? 0)}
+							</Button>
+						</Popconfirm>
+					</>
+				)}
 			</div>
 		</div>
 	)

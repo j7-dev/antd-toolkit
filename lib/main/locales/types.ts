@@ -135,6 +135,9 @@ export type TLocale = {
 		tooltip: string
 	}
 	WpMediaLibrary: {
+		/** 選填：既有的自訂語系物件沒有這兩個字串時，元件會改用繁體中文 */
+		viewDetail?: string
+		hideDetail?: string
 		searchPlaceholder: string
 		selectedFiles: (count: number) => string
 		clearSelection: string
@@ -245,6 +248,9 @@ export type TLocale = {
 		captionPlaceholder: string
 	}
 	BunnyModule: {
+		/** 選填：既有的自訂語系物件沒有這兩個字串時，元件會改用繁體中文 */
+		viewDetail?: string
+		hideDetail?: string
 		mediaLibrary: string
 		settings: string
 		uploadVideo: string

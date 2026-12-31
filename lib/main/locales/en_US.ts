@@ -142,6 +142,8 @@ export const en_US: TLocale = {
 		tooltip: 'Copy',
 	},
 	WpMediaLibrary: {
+		viewDetail: 'View details',
+		hideDetail: 'Hide details',
 		searchPlaceholder: 'Search keywords, press ENTER to search',
 		selectedFiles: (count) => `${count} files selected`,
 		clearSelection: 'Clear selection',
@@ -262,6 +264,8 @@ export const en_US: TLocale = {
 		captionPlaceholder: 'Enter image caption text',
 	},
 	BunnyModule: {
+		viewDetail: 'View details',
+		hideDetail: 'Hide details',
 		mediaLibrary: 'Bunny Media Library',
 		settings: 'Bunny Settings',
 		uploadVideo: 'Upload Video',

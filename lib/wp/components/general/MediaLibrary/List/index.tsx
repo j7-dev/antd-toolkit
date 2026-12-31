@@ -5,6 +5,9 @@ import { useInfiniteList, useInvalidate } from '@refinedev/core'
 import { Button, Empty, Result, Alert, Upload } from 'antd'
 import { useEnv } from '@/main'
 import { LoadingCard } from '@/main/components'
+import { useLocale } from '@/main/components/LocaleProvider'
+import { MediaDetailPanel } from '@/main/components/MediaDetailPanel'
+import { useIsWideScreen } from '@/main/hooks/useIsWideScreen'
 import { cn } from '@/main/utils'
 import { useOnChangeUpload } from '@/wp/components/general/OnChangeUpload/useOnChangeUpload'
 import { useProps } from '@/wp/components/general/MediaLibrary/hooks'
@@ -23,6 +26,10 @@ const List = () => {
 	const invalidate = useInvalidate()
 	const setFilesInQueue = useSetAtom(filesInQueueAtom)
 	const { uploadProps, selectedItems } = useProps()
+	const t = useLocale('WpMediaLibrary')
+	const isWide = useIsWideScreen()
+	// 詳情顯示最後選取的那一個
+	const activeItem = selectedItems?.slice(-1)[0]
 
 	// 上傳檔案
 	const { uploadProps: wpUploadProps } = useOnChangeUpload({
@@ -188,11 +195,11 @@ const List = () => {
 					loading={isSearchFetching}
 				/>
 				<div className="at-flex at-flex-col xl:at-flex-row">
-					<div className="at-w-full xl:at-w-[28rem] xl:at-order-2 at-mb-8 xl:at-mb-0">
-						{selectedItems?.length > 0 && (
-							<ItemInfo item={selectedItems.slice(-1)[0]} />
-						)}
-					</div>
+					{isWide && (
+						<div className="at-w-[28rem] at-order-2">
+							{activeItem && <ItemInfo item={activeItem} />}
+						</div>
+					)}
 					<div className="at-flex-1 xl:at-order-1">
 						<div className="at-grid at-px-2 at-grid-cols-3 md:at-grid-cols-4 xl:at-flex xl:at-flex-wrap at-gap-4">
 							{!isSearchFetching &&
@@ -234,6 +241,16 @@ const List = () => {
 						)}
 					</div>
 				</div>
+				{/* 窄畫面的詳情固定在底部，不插進清單上方，剛選的檔案留在原位 */}
+				{!isWide && activeItem && 'slug' in activeItem && (
+					<MediaDetailPanel
+						title={activeItem.title}
+						viewText={t.viewDetail}
+						hideText={t.hideDetail}
+					>
+						<ItemInfo item={activeItem} />
+					</MediaDetailPanel>
+				)}
 			</div>
 		</div>
 	)

@@ -141,6 +141,8 @@ export const ja_JP: TLocale = {
 		tooltip: 'コピー',
 	},
 	WpMediaLibrary: {
+		viewDetail: '詳細を見る',
+		hideDetail: '詳細を閉じる',
 		searchPlaceholder: 'キーワード検索（Enterで検索）',
 		selectedFiles: (count) => `${count} 件のファイルを選択中`,
 		clearSelection: '選択解除',
@@ -260,6 +262,8 @@ export const ja_JP: TLocale = {
 		captionPlaceholder: '画像のキャプションを入力',
 	},
 	BunnyModule: {
+		viewDetail: '詳細を見る',
+		hideDetail: '詳細を閉じる',
 		mediaLibrary: 'Bunny メディアライブラリ',
 		settings: 'Bunny 設定',
 		uploadVideo: '動画をアップロード',
