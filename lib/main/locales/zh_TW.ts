@@ -138,6 +138,8 @@ export const zh_TW: TLocale = {
 		tooltip: '複製',
 	},
 	WpMediaLibrary: {
+		viewDetail: '查看詳情',
+		hideDetail: '收合詳情',
 		searchPlaceholder: '搜尋關鍵字，按 ENTER 也能搜',
 		selectedFiles: (count) => `已經選取 ${count} 個檔案`,
 		clearSelection: '清空選取',
@@ -253,6 +255,8 @@ export const zh_TW: TLocale = {
 		captionPlaceholder: '請輸入圖片 caption 文字',
 	},
 	BunnyModule: {
+		viewDetail: '查看詳情',
+		hideDetail: '收合詳情',
 		mediaLibrary: 'Bunny 媒體庫',
 		settings: 'Bunny 設定',
 		uploadVideo: '上傳影片',

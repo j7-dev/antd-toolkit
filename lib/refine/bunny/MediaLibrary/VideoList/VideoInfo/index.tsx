@@ -20,7 +20,7 @@ const VideoInfo = ({ item }: { item: TBunnyVideo }) => {
 				loadingClassName="at-text-sm at-text-gray-500 at-font-bold"
 				src={`https://${bunny_cdn_hostname}/${guid}/preview.webp`}
 			/>
-			<div className="at-flex at-gap-4 at-my-4">
+			<div className="at-flex at-flex-wrap at-gap-4 at-my-4">
 				<CopyText text={iframeText}>
 					<Button type="default" icon={<CopyOutlined />} iconPosition="end">
 						{t.copyIframe}

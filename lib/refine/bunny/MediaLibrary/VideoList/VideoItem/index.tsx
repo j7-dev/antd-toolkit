@@ -97,7 +97,7 @@ const VideoItem = ({
 			tabIndex={0}
 			onClick={handleClick}
 			onKeyDown={handleKeyDown}
-			className="at-w-36 at-relative at-cursor-pointer at-rounded-md focus-visible:at-outline focus-visible:at-outline-2 focus-visible:at-outline-offset-4 focus-visible:at-outline-blue-500"
+			className="at-w-full xl:at-w-36 at-min-w-0 at-relative at-cursor-pointer at-rounded-md focus-visible:at-outline focus-visible:at-outline-2 focus-visible:at-outline-offset-4 focus-visible:at-outline-blue-500"
 		>
 			<SimpleImage
 				onMouseEnter={() => {
